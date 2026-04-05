@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+* {
+  @apply transition-opacity;
+}
+
+body {
+  @apply m-0 p-0;
+  font-size: 16px; /* Prevents zoom on iOS */
+}
+
+html {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+html.dark {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  /* Remove horizontal scrolling on mobile */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Better touch targets on mobile */
+  button, input, select, textarea {
+    min-height: 44px;
+  }
+
+  /* Improve readability on small screens */
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Touch-friendly adjustments */
+@supports (hover: hover) {
+  button:hover {
+    @apply transition-all;
+  }
+}
+
+@supports not (hover: hover) {
+  /* Mobile devices - reduce hover effects */
+  button:active {
+    @apply transform scale-95;
+  }
+}
